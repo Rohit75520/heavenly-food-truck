@@ -26,7 +26,7 @@ const Menu = () => {
 
   return (
     <div className="p-4 max-w-7xl mx-auto">
-      <h2 className="text-3xl font-bold mb-6 text-slate-800">Our Menu</h2>
+      <h2 className="text-3xl font-bold mb-6 text-espresso">Our Menu</h2>
 
       <div className="flex flex-col md:flex-row justify-between items-center mb-8">
         <div className="relative w-full md:w-1/3 mb-4 md:mb-0">
@@ -35,7 +35,7 @@ const Menu = () => {
             placeholder="Search for food..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-orange-500"
+            className="w-full pl-10 pr-4 py-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-chaco-red"
           />
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
         </div>
@@ -44,10 +44,10 @@ const Menu = () => {
             <button
               key={category}
               onClick={() => setSelectedCategory(category)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition ${
+              className={`px-4 py-2 rounded-full text-sm font-medium transition transform hover:scale-105 ${
                 selectedCategory === category
-                  ? 'bg-orange-500 text-white shadow'
-                  : 'bg-white text-gray-700 hover:bg-gray-100'
+                  ? 'bg-chaco-red text-white shadow-lg hover:shadow-chaco-red/50'
+                  : 'bg-white text-espresso hover:bg-vanilla-cream'
               }`}
             >
               {category}
@@ -63,14 +63,14 @@ const Menu = () => {
             <div className="p-5">
               <div className="flex justify-between items-start">
                 <h3 className="text-xl font-bold text-slate-900">{item.name}</h3>
-                <span className="bg-orange-100 text-orange-800 text-xs font-semibold px-2 py-1 rounded">{item.category}</span>
+                <span className="bg-red-100 text-chaco-red text-xs font-semibold px-2 py-1 rounded">{item.category}</span>
               </div>
               <p className="text-gray-500 text-sm mt-2">{item.desc}</p>
               <div className="flex justify-between items-center mt-4">
                 <span className="text-lg font-bold text-slate-900">${item.price.toFixed(2)}</span>
                 <button 
                   onClick={() => addToCart(item)}
-                  className="bg-orange-500 hover:bg-orange-600 text-white px-3 py-1 rounded-lg text-sm font-medium transition"
+                  className="bg-chaco-red hover:bg-red-700 text-white px-3 py-1 rounded-lg text-sm font-medium transition transform hover:scale-105 hover:shadow-lg hover:shadow-chaco-red/50"
                 >
                   Add to Cart
                 </button>

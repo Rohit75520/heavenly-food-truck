@@ -48,7 +48,7 @@ const Tracking = () => {
           <div className="relative mb-12">
             <div className="absolute top-1/2 left-0 w-full h-1 bg-gray-200"></div>
             <div 
-              className="absolute top-1/2 left-0 h-1 bg-green-500 transition-all duration-1000"
+              className="absolute top-1/2 left-0 h-1 bg-vintage-gold transition-all duration-1000"
               style={{ width: `${((statusStep - 1) / (steps.length - 1)) * 100}%` }}
             ></div>
             <div className="relative flex justify-between items-start">
@@ -56,10 +56,10 @@ const Tracking = () => {
                 const isActive = statusStep >= s.step;
                 return (
                   <div key={s.step} className="flex flex-col items-center text-center w-24">
-                    <div className={`h-12 w-12 rounded-full flex items-center justify-center border-2 transition-colors ${isActive ? 'bg-green-500 border-green-600 text-white' : 'bg-white border-gray-300 text-gray-400'}`}>
+                    <div className={`h-12 w-12 rounded-full flex items-center justify-center border-2 transition-colors ${isActive ? 'bg-vintage-gold border-vintage-gold text-white' : 'bg-white border-gray-300 text-gray-400'}`}>
                       <s.icon size={24} />
                     </div>
-                    <span className={`text-xs mt-2 font-medium ${isActive ? 'text-green-600' : 'text-gray-500'}`}>{s.label}</span>
+                    <span className={`text-xs mt-2 font-medium ${isActive ? 'text-vintage-gold' : 'text-gray-500'}`}>{s.label}</span>
                   </div>
                 );
               })}
@@ -67,17 +67,17 @@ const Tracking = () => {
           </div>
 
           {statusStep >= 3 && partner ? (
-            <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 flex items-center animate-fade-in-up">
+            <div className="bg-vanilla-cream border border-slate-200 rounded-lg p-4 flex items-center animate-fade-in-up">
               <img src={partner.image} alt={partner.name} className="w-16 h-16 rounded-full object-cover mr-4" />
               <div className="flex-1">
-                <h4 className="font-bold text-slate-800">Your Delivery Partner</h4>
-                <p className="text-sm text-slate-600">{partner.name} • {partner.vehicle}</p>
-                <div className="flex items-center text-sm text-yellow-500 mt-1">
+                <h4 className="font-bold text-espresso">Your Delivery Partner</h4>
+                <p className="text-sm text-espresso">{partner.name} • {partner.vehicle}</p>
+                <div className="flex items-center text-sm text-vintage-gold mt-1">
                   <Star size={16} className="mr-1" />
                   <span>{partner.rating} Rating</span>
                 </div>
               </div>
-              <button className="bg-green-500 text-white p-3 rounded-full hover:bg-green-600">
+              <button className="bg-chaco-red text-white p-3 rounded-full hover:bg-red-600 transition transform hover:scale-105 hover:shadow-lg hover:shadow-chaco-red/50">
                 <Phone size={20} />
               </button>
             </div>

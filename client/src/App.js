@@ -9,6 +9,9 @@ import Tracking from './components/pages/Tracking';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import CartSidebar from './components/layout/CartSidebar';
+import logoEmblem from './assets/images/logo-emblem.jpg';
+import heroTruck from './assets/images/hero-truck.jpg';
+import brandRed from './assets/images/brand-banner-red.jpg'; 
 
 function App() {
   const navigate = useNavigate();

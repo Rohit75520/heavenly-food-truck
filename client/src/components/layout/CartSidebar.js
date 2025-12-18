@@ -38,7 +38,7 @@ const CartSidebar = () => {
                 toggleCart();
                 navigate('/menu');
               }}
-              className="bg-orange-500 text-white px-6 py-2 rounded-lg font-medium"
+              className="bg-chaco-red text-white px-6 py-2 rounded-lg font-medium transition transform hover:scale-105 hover:shadow-lg hover:shadow-chaco-red/50"
             >
               Start Shopping
             </button>
@@ -72,7 +72,7 @@ const CartSidebar = () => {
               </div>
               <button
                 onClick={handleCheckout}
-                className="w-full bg-slate-900 text-white py-3 rounded-lg font-bold hover:bg-slate-800 transition"
+                className="w-full bg-midnight-slate text-white py-3 rounded-lg font-bold hover:bg-slate-800 transition transform hover:scale-105 hover:shadow-lg hover:shadow-midnight-slate/50"
               >
                 Proceed to Checkout
               </button>
