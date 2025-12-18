@@ -1,11 +1,11 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import useNavigateWithLoading from '../../hooks/useNavigateWithLoading';
 import { ShoppingCart, User as UserIcon, LogOut } from 'lucide-react';
 import useStore from '../../store';
 import logoEmblem from '../../assets/images/logo-emblem.jpg';
 
 const Navbar = () => {
-  const navigate = useNavigate();
+  const navigateWithLoading = useNavigateWithLoading();
   const user = useStore((state) => state.user);
   const logout = useStore((state) => state.logout);
   const cartItems = useStore((state) => state.cartItems);
@@ -15,7 +15,7 @@ const Navbar = () => {
 
   const handleLogout = () => {
     logout();
-    navigate('/');
+    navigateWithLoading('/');
   };
 
   return (
@@ -26,7 +26,7 @@ const Navbar = () => {
           
           <div
             className="flex items-center cursor-pointer group"
-            onClick={() => navigate('/')}
+            onClick={() => navigateWithLoading('/')}
           >
             <img 
               src={logoEmblem} 
@@ -71,13 +71,13 @@ const Navbar = () => {
             ) : (
               <div className="flex items-center space-x-4">
                 <button
-                  onClick={() => navigate('/login')}
+                  onClick={() => navigateWithLoading('/login')}
                   className="text-white font-medium hover:text-chaco-red transition"
                 >
                   Sign In
                 </button>
                 <button
-                  onClick={() => navigate('/register')}
+                  onClick={() => navigateWithLoading('/register')}
                   className="px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-chaco-red hover:bg-red-800 transition transform hover:scale-105 hover:shadow-lg hover:shadow-chaco-red/50"
                 >
                   Sign Up

@@ -14,7 +14,14 @@ const useStore = create(
       // Order State
       orderDetails: null,
 
+      // Loading State
+      isLoading: false,
+
       // --- ACTIONS ---
+
+      // Loading Actions
+      startLoading: () => set({ isLoading: true }),
+      stopLoading: () => set({ isLoading: false }),
 
       // Cart Actions
       addToCart: (item) => set((state) => {

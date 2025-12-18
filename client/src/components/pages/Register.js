@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import useStore from '../../store';
+import useNavigateWithLoading from '../../hooks/useNavigateWithLoading';
 
 const Register = () => {
-  const navigate = useNavigate();
+  const navigateWithLoading = useNavigateWithLoading();
   const login = useStore((state) => state.login);
   const [formData, setFormData] = useState({
     name: '',
@@ -26,7 +25,7 @@ const Register = () => {
       role: role,
     };
     login(dummyUser);
-    navigate('/');
+    navigateWithLoading('/');
   };
 
   return (
@@ -38,7 +37,7 @@ const Register = () => {
           </h2>
           <p className="mt-2 text-sm text-gray-600">
             Or{' '}
-            <button onClick={() => navigate('/login')} className="font-medium text-orange-600 hover:text-orange-500">
+            <button onClick={() => navigateWithLoading('/login')} className="font-medium text-orange-600 hover:text-orange-500">
               sign in to your existing account
             </button>
           </p>

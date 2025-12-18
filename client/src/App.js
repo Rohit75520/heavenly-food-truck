@@ -1,5 +1,7 @@
 import React from 'react';
-import { Route, Routes, useNavigate } from 'react-router-dom';
+import useNavigateWithLoading from './hooks/useNavigateWithLoading';
+import useStore from './store';
+import { Route, Routes } from 'react-router-dom';
 import Home from './components/pages/Home';
 import Login from './components/pages/Login';
 import Register from './components/pages/Register';
@@ -9,19 +11,19 @@ import Tracking from './components/pages/Tracking';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import CartSidebar from './components/layout/CartSidebar';
-import logoEmblem from './assets/images/logo-emblem.jpg';
-import heroTruck from './assets/images/hero-truck.jpg';
-import brandRed from './assets/images/brand-banner-red.jpg'; 
+import LoadingScreen from './components/layout/LoadingScreen';
 
 function App() {
-  const navigate = useNavigate();
+  const navigateWithLoading = useNavigateWithLoading();
+  const isLoading = useStore((state) => state.isLoading);
 
   return (
     <div className="App">
+      {isLoading && <LoadingScreen />}
       <Navbar />
       <CartSidebar />
       <Routes>
-        <Route path="/" element={<Home onViewChange={() => navigate('/menu')} />} />
+        <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/menu" element={<Menu />} />

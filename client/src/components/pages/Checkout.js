@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import useNavigateWithLoading from '../../hooks/useNavigateWithLoading';
 import { User, CreditCard, ArrowLeft } from 'lucide-react';
 import useStore from '../../store';
-
 const Checkout = () => {
-  const navigate = useNavigate();
+  const navigateWithLoading = useNavigateWithLoading();
   const cartItems = useStore((state) => state.cartItems);
   const placeOrder = useStore((state) => state.placeOrder);
   
@@ -35,7 +34,7 @@ const Checkout = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     placeOrder(formData);
-    navigate('/tracking');
+    navigateWithLoading('/tracking');
   };
 
   return (
